@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright (c) 1993-2022 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright (c) 1993-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -616,11 +616,11 @@ int main(int argc, char** argv) {
     //--------------------------------------------------------------------------
     // ### Run BiCGStab computation ###
     printf("BiCGStab loop:\n");
-    if (gpu_BiCGStab(cublasHandle, cusparseHandle, m,
-                    matA, matM_lower, matM_upper,
-                    d_B, d_X, d_R0, d_R, d_P, d_P_aux, d_S, d_S_aux, d_V, d_T,
-                    d_tmp, d_bufferMV, maxIterations, tolerance) != EXIT_SUCCESS)
-        return EXIT_FAILURE;
+    int result = gpu_BiCGStab(cublasHandle, cusparseHandle, m,
+                              matA, matM_lower, matM_upper,
+                              d_B, d_X, d_R0, d_R, d_P, d_P_aux, d_S, d_S_aux,
+                              d_V, d_T, d_tmp, d_bufferMV, maxIterations,
+                              tolerance);
     //--------------------------------------------------------------------------
     // ### Free resources ###
     CHECK_CUSPARSE( cusparseDestroyDnVec(d_B.vec) )
@@ -661,5 +661,5 @@ int main(int argc, char** argv) {
     CHECK_CUDA( cudaFree(d_A_rows) )
     CHECK_CUDA( cudaFree(d_M_values) )
     CHECK_CUDA( cudaFree(d_bufferMV) )
-    return EXIT_SUCCESS;
+    return result;
 }

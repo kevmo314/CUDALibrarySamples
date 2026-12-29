@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: Copyright (c) 1993-2022 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-FileCopyrightText: Copyright (c) 1993-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
  * SPDX-License-Identifier: Apache-2.0
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -531,10 +531,9 @@ int main(int argc, char** argv) {
     //--------------------------------------------------------------------------
     // ### Run CG computation ###
     printf("CG loop:\n");
-    if (gpu_CG(cublasHandle, cusparseHandle, m,
-               matA, matL, d_B, d_X, d_R, d_R_aux, d_P, d_T,
-               d_tmp, d_bufferMV, maxIterations, tolerance) != EXIT_SUCCESS)
-        return EXIT_FAILURE;
+    int result = gpu_CG(cublasHandle, cusparseHandle, m,
+                        matA, matL, d_B, d_X, d_R, d_R_aux, d_P, d_T,
+                        d_tmp, d_bufferMV, maxIterations, tolerance);
     //--------------------------------------------------------------------------
     // ### Free resources ###
     CHECK_CUSPARSE( cusparseDestroyDnVec(d_B.vec) )
@@ -566,5 +565,5 @@ int main(int argc, char** argv) {
     CHECK_CUDA( cudaFree(d_A_rows) )
     CHECK_CUDA( cudaFree(d_L_values) )
     CHECK_CUDA( cudaFree(d_bufferMV) )
-    return EXIT_SUCCESS;
+    return result;
 }
